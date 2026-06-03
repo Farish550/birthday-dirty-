@@ -1,34 +1,293 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #772f4a 100%);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.App {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.App-link {
-    color: #61dafb;
+.birthday-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.container {
+  text-align: center;
+  padding: 40px;
+  max-width: 700px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Floating hearts animation */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  color: #ff6b9d;
+  opacity: 0;
+  animation: floatHeart 6s ease-in infinite;
+  z-index: 1;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Main decoration */
+.cake {
+  width: 200px;
+  height: 120px;
+  margin: 0 auto 30px;
+  position: relative;
+  animation: cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.cake-top {
+  width: 180px;
+  height: 40px;
+  background: linear-gradient(180deg, #ff6b9d, #c44569);
+  border-radius: 10px 10px 0 0;
+  position: absolute;
+  top: 0;
+  left: 10px;
+}
+
+.cake-body {
+  width: 200px;
+  height: 80px;
+  background: linear-gradient(180deg, #c44569, #772f4a);
+  border-radius: 10px;
+  position: absolute;
+  top: 35px;
+}
+
+.candle {
+  width: 12px;
+  height: 40px;
+  background: linear-gradient(90deg, #ffd700, #ffaa00);
+  position: absolute;
+  border-radius: 3px;
+}
+
+.candle::before {
+  content: '🔥';
+  font-size: 20px;
+  position: absolute;
+  top: -25px;
+  left: -5px;
+  animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Title */
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 4rem;
+  color: #fff;
+  text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+  margin-bottom: 20px;
+  animation: slideIn 1s ease-out;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Message box */
+.message-box {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  animation: fadeIn 1.5s ease-out 0.5s both;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-box p {
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 2;
+  margin-bottom: 15px;
+}
+
+.message-box .name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  color: #ffd700;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.message-box .highlight {
+  color: #ffd700;
+  font-weight: 600;
+}
+
+/* Love button */
+.love-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 40px;
+  background: linear-gradient(135deg, #ffd700, #ff6b9d);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  animation: pulse 2s infinite;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.love-btn:hover {
+  transform: scale(1.1);
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5); }
+  50% { box-shadow: 0 10px 50px rgba(255, 107, 157, 0.8); }
+}
+
+/* Sparkles */
+.sparkle {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #ffd700;
+  border-radius: 50%;
+  animation: sparkle 2s ease-in-out infinite;
+  z-index: 5;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+/* Photo frame effect */
+.photo-frame {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ffd700, #ff6b9d, #c44569);
+  padding: 5px;
+  animation: rotate 10s linear infinite;
+}
+
+.photo-frame-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Music note animation */
+.note {
+  position: fixed;
+  font-size: 24px;
+  animation: noteFloat 4s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes noteFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  50% { transform: translateY(-50px) rotate(20deg); opacity: 1; }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .message-box p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .message-box .name {
+    font-size: 1.5rem;
+  }
+
+  .love-btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+  }
+
+  .photo-frame {
+    width: 120px;
+    height: 120px;
+  }
+
+  .photo-frame-inner {
+    font-size: 3rem;
+  }
+
+  .cake {
+    transform: scale(0.8);
+  }
 }
